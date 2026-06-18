@@ -1,0 +1,196 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use App\Models\Product;
+use App\Models\Category;
+
+class ProductSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        $categories = [
+            'Rokok & Tembakau' => Category::where('name', 'Rokok & Tembakau')->first()->id ?? null,
+            'Minuman'          => Category::where('name', 'Minuman')->first()->id ?? null,
+            'Mie Instan'       => Category::where('name', 'Mie Instan')->first()->id ?? null,
+            'Sembako'          => Category::where('name', 'Sembako')->first()->id ?? null,
+            'Snack'            => Category::where('name', 'Snack')->first()->id ?? null,
+            'Kebersihan'       => Category::where('name', 'Kebersihan')->first()->id ?? null,
+            'Air Minum'        => Category::where('name', 'Air Minum')->first()->id ?? null,
+        ];
+
+        $products = [
+            [
+                'name' => 'Rokok Filter Gudang Garam',
+                'category_id' => $categories['Rokok & Tembakau'],
+                'image' => 'products/gudang_garam.png',
+                'stock' => 48,
+                'unit_name' => 'Batang',
+                'sales_type' => 'Satuan (Pcs) Saja',
+                'price_main' => 1500,
+                'price_unit' => 1500,
+                'price_half_pack' => 0,
+                'price_pack' => 16000,
+                'price_renteng' => 0,
+                'qty_per_pack' => 12,
+                'sku' => 'RG',
+                'description' => 'Rokok filter Gudang Garam rasa mantap.',
+            ],
+            [
+                'name' => 'Kopi Sachet Kapal Api',
+                'category_id' => $categories['Minuman'],
+                'image' => 'products/kapal_api.png',
+                'stock' => 120,
+                'unit_name' => 'Sachet',
+                'sales_type' => 'Satuan (Pcs) Saja',
+                'price_main' => 1500,
+                'price_unit' => 1500,
+                'price_half_pack' => 0,
+                'price_pack' => 13500,
+                'price_renteng' => 0,
+                'qty_per_pack' => 10,
+                'sku' => 'KKA',
+                'description' => 'Kopi Kapal Api sachet instan.',
+            ],
+            [
+                'name' => 'Indomie Goreng Special',
+                'category_id' => $categories['Mie Instan'],
+                'image' => 'products/indomie_goreng.png',
+                'stock' => 96,
+                'unit_name' => 'Bungkus',
+                'sales_type' => 'Satuan (Pcs) Saja',
+                'price_main' => 3500,
+                'price_unit' => 3500,
+                'price_half_pack' => 0,
+                'price_pack' => 135000,
+                'price_renteng' => 0,
+                'qty_per_pack' => 40,
+                'sku' => 'IGS',
+                'description' => 'Indomie Goreng Rasa Spesial.',
+            ],
+            [
+                'name' => 'Aqua Galon Isi Ulang',
+                'category_id' => $categories['Air Minum'],
+                'image' => 'products/aqua_galon.png',
+                'stock' => 12,
+                'unit_name' => 'Galon',
+                'sales_type' => 'Satuan (Pcs) Saja',
+                'price_main' => 20000,
+                'price_unit' => 20000,
+                'price_half_pack' => 0,
+                'price_pack' => 0,
+                'price_renteng' => 0,
+                'qty_per_pack' => 1,
+                'sku' => 'AGIU',
+                'description' => 'Air minum isi ulang galon Aqua.',
+            ],
+            [
+                'name' => 'Gula Pasir Premium',
+                'category_id' => $categories['Sembako'],
+                'image' => 'products/gula_pasir.png',
+                'stock' => 30,
+                'unit_name' => 'Ons (100g)',
+                'sales_type' => 'Satuan (Pcs) Saja',
+                'price_main' => 1800,
+                'price_unit' => 1800,
+                'price_half_pack' => 0,
+                'price_pack' => 17000,
+                'price_renteng' => 0,
+                'qty_per_pack' => 10,
+                'sku' => 'GPP',
+                'description' => 'Gula pasir premium manis alami.',
+            ],
+            [
+                'name' => 'Minyak Goreng Bimoli',
+                'category_id' => $categories['Sembako'],
+                'image' => 'products/bimoli.png',
+                'stock' => 22,
+                'unit_name' => '250 ml',
+                'sales_type' => 'Satuan (Pcs) Saja',
+                'price_main' => 8500,
+                'price_unit' => 8500,
+                'price_half_pack' => 0,
+                'price_pack' => 32000,
+                'price_renteng' => 0,
+                'qty_per_pack' => 4,
+                'sku' => 'MGB',
+                'description' => 'Minyak goreng Bimoli kemasan botol/plastik.',
+            ],
+            [
+                'name' => 'Teh Kotak Ultra Milk',
+                'category_id' => $categories['Minuman'],
+                'image' => 'products/teh_kotak.png',
+                'stock' => 60,
+                'unit_name' => 'Kotak',
+                'sales_type' => 'Satuan (Pcs) Saja',
+                'price_main' => 4500,
+                'price_unit' => 4500,
+                'price_half_pack' => 0,
+                'price_pack' => 96000,
+                'price_renteng' => 0,
+                'qty_per_pack' => 24,
+                'sku' => 'TKUM',
+                'description' => 'Teh Kotak rasa melati segar.',
+            ],
+            [
+                'name' => 'Beras Premium Pandan Wangi',
+                'category_id' => $categories['Sembako'],
+                'image' => 'products/beras_pandan_wangi.png',
+                'stock' => 8,
+                'unit_name' => '1 kg',
+                'sales_type' => 'Satuan (Pcs) Saja',
+                'price_main' => 14000,
+                'price_unit' => 14000,
+                'price_half_pack' => 0,
+                'price_pack' => 68000,
+                'price_renteng' => 0,
+                'qty_per_pack' => 5,
+                'sku' => 'BPPW',
+                'description' => 'Beras premium Pandan Wangi pulen harum.',
+            ],
+            [
+                'name' => 'Sabun Mandi Lifebuoy',
+                'category_id' => $categories['Kebersihan'],
+                'image' => 'products/lifebuoy.png',
+                'stock' => 45,
+                'unit_name' => 'Batang',
+                'sales_type' => 'Satuan (Pcs) Saja',
+                'price_main' => 4500,
+                'price_unit' => 4500,
+                'price_half_pack' => 0,
+                'price_pack' => 16000,
+                'price_renteng' => 0,
+                'qty_per_pack' => 4,
+                'sku' => 'SML',
+                'description' => 'Sabun mandi Lifebuoy pelindung kuman.',
+            ],
+            [
+                'name' => 'Biskuit Roma Kelapa',
+                'category_id' => $categories['Snack'],
+                'image' => 'products/roma_kelapa.png',
+                'stock' => 0,
+                'unit_name' => 'Bungkus',
+                'sales_type' => 'Satuan (Pcs) Saja',
+                'price_main' => 7500,
+                'price_unit' => 7500,
+                'price_half_pack' => 0,
+                'price_pack' => 0,
+                'price_renteng' => 0,
+                'qty_per_pack' => 1,
+                'sku' => 'BRK',
+                'description' => 'Biskuit Roma Kelapa renyah.',
+            ],
+        ];
+
+        foreach ($products as $p) {
+            Product::updateOrCreate(
+                ['sku' => $p['sku']],
+                $p
+            );
+        }
+    }
+}
